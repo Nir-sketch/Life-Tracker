@@ -1,10 +1,11 @@
-const CACHE = 'life-tracker-v1';
-const ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg',
+const CACHE = 'life-tracker-v2';
+const BASE = '/Life-Tracker';
+const ASSETS = [BASE + '/', BASE + '/index.html', BASE + '/manifest.json', BASE + '/icon.svg',
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(['/', '/index.html', '/manifest.json', '/icon.svg']))
+    caches.open(CACHE).then(c => c.addAll([BASE + '/', BASE + '/index.html', BASE + '/manifest.json', BASE + '/icon.svg']))
   );
   self.skipWaiting();
 });
@@ -27,7 +28,7 @@ self.addEventListener('fetch', e => {
         const clone = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, clone));
         return res;
-      }).catch(() => caches.match('/'));
+      }).catch(() => caches.match(BASE + '/'));
     })
   );
 });
